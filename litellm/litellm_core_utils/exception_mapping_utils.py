@@ -2004,6 +2004,9 @@ def exception_type(  # type: ignore  # noqa: PLR0915
                     or "content_filter_policy" in error_str
                 ):
                     exception_mapping_worked = True
+                    # Use full exception string to retain Azure content filter details (e.g., innererror.content_filter_result);
+                    # body.message omits these.
+                    message = error_str
                     raise ContentPolicyViolationError(
                         message=f"litellm.ContentPolicyViolationError: AzureException - {message}",
                         llm_provider="azure",
